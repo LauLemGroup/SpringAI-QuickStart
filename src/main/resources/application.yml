@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: SpringAIArticle
+  ai:
+    #ollama:
+    #  base-url: http://localhost:11434
+    #  chat:
+    #    options:
+    #      model: llama3.1:8b
+    #      num-thread: 6   # <= 6 threads côté Ollama
+    openai:
+      api-key: ${API_KEY}
+      chat:
+        model: gpt-5.4-nano
+    mcp:
+      client:
+        enabled: true
+        type: SYNC
+        request-timeout: 20s
+        toolcallback:
+          enabled: true
+        streamable-http:
+          connections:
+            context7:
+              url: https://mcp.context7.com
+              endpoint: /mcp
+logging:
+  level:
+    org.springframework.ai: DEBUG
+    org.springframework.ai.mcp: DEBUG
+
+server:
+  port: 8080
