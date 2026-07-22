@@ -21,7 +21,6 @@ import java.util.List;
 public class ChatController {
     public static final String CURRENT_USER_ID = "a04293b8-85b5-407c-80c4-db8096af665a";
     private static final String SYSTEM_PROMPT = """
-            <systemRole>You are an expert in Java software development</systemRole>
             <responseFormatMandatory>You must respond exclusively in Markdown</responseFormatMandatory>
             """;
 
@@ -41,10 +40,9 @@ public class ChatController {
 
     @PostMapping
     public String chat(@RequestBody String message) {
-        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate(SYSTEM_PROMPT);
         return this.chatClient
-                .prompt(systemPromptTemplate.create())
-                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, CURRENT_USER_ID))
+                .prompt(new SystemPromptTemplate(SYSTEM_PROMPT).create())
+                .advisors(adv -> adv.param(ChatMemory.CONVERSATION_ID, CURRENT_USER_ID))
                 .user(message)
                 .call()
                 .content();
@@ -52,10 +50,9 @@ public class ChatController {
 
     @PostMapping("/tools")
     public String chatWithTools(@RequestBody String message) {
-        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate(SYSTEM_PROMPT);
         return this.chatClient
-                .prompt(systemPromptTemplate.create())
-                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, CURRENT_USER_ID))
+                .prompt(new SystemPromptTemplate(SYSTEM_PROMPT).create())
+                .advisors(adv -> adv.param(ChatMemory.CONVERSATION_ID, CURRENT_USER_ID))
                 .user(message)
                 .tools(new DateTimeTools())
                 .call()
@@ -64,18 +61,12 @@ public class ChatController {
 
     @PostMapping("/mcp")
     public String chatWithMcp(@RequestBody String message) {
-        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate(SYSTEM_PROMPT);
-        SyncMcpToolCallbackProvider mcpTools = SyncMcpToolCallbackProvider.builder().mcpClients(mcpSyncClient).build();
-
         return this.chatClient
-                .prompt(systemPromptTemplate.create())
-                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, CURRENT_USER_ID))
+                .prompt(new SystemPromptTemplate(SYSTEM_PROMPT).create())
+                .advisors(adv -> adv.param(ChatMemory.CONVERSATION_ID, CURRENT_USER_ID))
                 .user(message)
-                .tools(mcpTools)
-                .tools(new DateTimeTools())
+                .tools(SyncMcpToolCallbackProvider.builder().mcpClients(mcpSyncClient).build())
                 .call()
                 .content();
     }
 }
-
-

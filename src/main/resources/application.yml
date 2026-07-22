@@ -24,6 +24,9 @@ spring:
             context7:
               url: https://mcp.context7.com
               endpoint: /mcp
+            date-mcp-server:
+              url: http://localhost:8081
+              endpoint: /mcp
 logging:
   level:
     org.springframework.ai: DEBUG
