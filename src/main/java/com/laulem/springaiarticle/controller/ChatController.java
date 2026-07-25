@@ -66,6 +66,7 @@ public class ChatController {
                 .advisors(adv -> adv.param(ChatMemory.CONVERSATION_ID, CURRENT_USER_ID))
                 .user(message)
                 .tools(SyncMcpToolCallbackProvider.builder().mcpClients(mcpSyncClient).build())
+                .tools(new DateTimeTools())
                 .call()
                 .content();
     }
