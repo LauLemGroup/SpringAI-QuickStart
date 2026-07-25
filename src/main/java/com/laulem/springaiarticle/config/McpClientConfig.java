@@ -12,7 +12,7 @@ import java.net.http.HttpRequest;
 import java.time.Duration;
 import java.util.function.Supplier;
 
-@Configuration
+//@Configuration
 public class McpClientConfig {
 
     @Bean
